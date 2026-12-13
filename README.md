@@ -1,2 +1,31 @@
-# finds
-Direct links, specs, and setup notes from @jamesdigitalmedia
+# 🛍️ James Digital Media — Top Finds & Deals
+
+Welcome to my curated list of practical everyday gadgets, home upgrades, and seasonal favorites featured on **[@jamesdigitalmedia](https://www.youtube.com/@jamesdigitalmedia)**.
+
+---
+
+### 🔥 Featured Picks
+
+* **Oversized Heated Hooded Blanket / Sweatshirt** — Stay warm anywhere without cranking up the thermostat.
+  👉 [Check Price on Temu](https://temu.to/k/pnzchaowgw9)
+
+* **Reusable BPA-Free Ice Cubes** — Chill your drinks fast without watering them down.
+  👉 [Check Price on Temu](https://temu.to/k/pucymfwrx1p)
+
+* **Collapsible Folding Wagon Cart** — Heavy-duty utility cart for groceries, sports gear, and hauling.
+  👉 [Check Price on Temu](https://temu.to/k/pvle7pxqymq)
+
+* **Glass Food Storage Containers** — Airtight, leakproof meal-prep containers that keep food fresh.
+  👉 [Check Price on Temu](https://temu.to/k/p0yafy4bbzr)
+
+* **USB Heated Portable Seat Cushion** — Instant warmth for stadium bleachers, office chairs, or cold car seats.
+  👉 [Check Price on Temu](https://temu.to/k/ppu4raxnuo7)
+
+---
+
+### 📺 Watch the Reviews
+Catch quick, honest product demos on YouTube: **[youtube.com/@jamesdigitalmedia](https://www.youtube.com/@jamesdigitalmedia)**
+
+---
+
+*Affiliate Disclosure: Some of the links above are affiliate links. If you make a purchase through them, I may earn a small commission at no extra cost to you. Thank you for supporting the channel!*
