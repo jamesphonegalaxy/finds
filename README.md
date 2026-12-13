@@ -28,6 +28,10 @@ Welcome to my curated list of practical everyday gadgets, home upgrades, and sea
 
   👉 [Check Price on Temu](https://temu.to/k/ppu4raxnuo7)
 
+  - **5-in-1 Collapsible Car Trunk Organizer + Insulated Cooler Bag** — Heavy-duty 3-compartment SUV cargo organizer with removable dividers, foldable lid, tie-down straps, and leak-proof cooler bag.
+
+  👉 [Check Price on Temu](https://temu.to/k/plgg1w9prnh)
+
 ---
 
 ### 📺 Watch the Reviews
