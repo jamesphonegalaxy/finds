@@ -1,0 +1,75 @@
+name: Weekly Affiliate Link Check
+
+on:
+  schedule:
+    # Runs every Monday at 14:00 UTC (9:00 AM EST)
+    - cron: '0 14 * * 1'
+  workflow_dispatch: # Allows manual runs from the Actions tab
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Audit README links
+        id: audit
+        run: |
+          python - << 'EOF'
+          import re
+          import requests
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          links = re.findall(r'\[([^\]]+)\]\((https://temu\.to/[^\)]+)\)', content)
+          headers = {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          }
+
+          issues = []
+          for label, url in links:
+              try:
+                  resp = requests.get(url, headers=headers, timeout=15, allow_redirects=True)
+                  html = resp.text.lower()
+                  if resp.status_code >= 400:
+                      issues.append(f"- **{label}** ({url}) -> HTTP {resp.status_code}")
+                  elif any(phrase in html for phrase in ["sold out", "item not available", "no longer available", "this item is currently unavailable"]):
+                      issues.append(f"- **{label}** ({url}) -> Appears Sold Out / Unavailable")
+              except Exception as e:
+                  issues.append(f"- **{label}** ({url}) -> Error: {e}")
+
+          if issues:
+              with open("broken_links.txt", "w", encoding="utf-8") as out:
+                  out.write("\n".join(issues))
+          EOF
+          if [ -f broken_links.txt ]; then
+            echo "has_issues=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Open GitHub Issue if broken or sold out
+        if: steps.audit.outputs.has_issues == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('broken_links.txt', 'utf8');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '⚠️ Affiliate Link Audit: Action Needed',
+              body: `The weekly link check flagged the following link(s) in \`README.md\`:\n\n${report}\n\nUpdate the link(s) in \`README.md\` and close this issue once resolved.`
+            });
