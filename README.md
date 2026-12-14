@@ -32,6 +32,10 @@ Welcome to my curated list of practical everyday gadgets, home upgrades, and sea
 
   👉 [Check Price on Temu](https://temu.to/k/plgg1w9prnh)
 
+  - **Adjustable Car Cup-Holder Snack & Drink Tray** — Heavy-duty ABS center-console organizer with an expandable base, extra cup holder, phone slot, and swivel snack tray for SUVs, minivans, and trucks.
+
+  👉 [Check Price on Temu](https://temu.to/k/pd6zzxts919)
+  
 ---
 
 ### 📺 Watch the Reviews
