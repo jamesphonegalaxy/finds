@@ -1,0 +1,87 @@
+{
+  "site": {
+    "name": "James Digital Media",
+    "handle": "@jamesdigitalmedia",
+    "youtubeUrl": "https://www.youtube.com/@jamesdigitalmedia",
+    "disclosure": "As an Amazon Associate I earn from qualifying purchases."
+  },
+  "products": [
+    {
+      "id": "reusable-ice-cubes",
+      "title": "Reusable Ice Cubes (No Watered-Down Drinks!)",
+      "description": "Great for game-day coolers, kids' cups, and summer sports days without melting.",
+      "category": "Kitchen",
+      "store": "Amazon",
+      "url": "https://link.amazon/B0damAehU",
+      "badge": "Top Pick",
+      "featured": true,
+      "image": ""
+    },
+    {
+      "id": "heated-hooded-blanket",
+      "title": "Oversized Heated Hooded Blanket / Sweatshirt",
+      "description": "Stay warm anywhere without cranking up the thermostat.",
+      "category": "Warmth",
+      "store": "Temu",
+      "url": "https://temu.to/k/pnzchaowgw9",
+      "badge": "",
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "folding-wagon-cart",
+      "title": "Collapsible Folding Wagon Cart",
+      "description": "Heavy-duty utility cart for groceries, sports gear, and hauling.",
+      "category": "Outdoor",
+      "store": "Temu",
+      "url": "https://temu.to/k/pvle7pxqymq",
+      "badge": "",
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "glass-food-storage",
+      "title": "Glass Food Storage Containers",
+      "description": "Airtight, leakproof meal-prep containers that keep food fresh.",
+      "category": "Kitchen",
+      "store": "Temu",
+      "url": "https://temu.to/k/p0yafy4bbzr",
+      "badge": "",
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "usb-heated-seat-cushion",
+      "title": "USB Heated Portable Seat Cushion",
+      "description": "Instant warmth for stadium bleachers, office chairs, or cold car seats.",
+      "category": "Warmth",
+      "store": "Temu",
+      "url": "https://temu.to/k/ppu4raxnuo7",
+      "badge": "",
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "car-trunk-organizer",
+      "title": "5-in-1 Collapsible Car Trunk Organizer + Insulated Cooler Bag",
+      "description": "Heavy-duty 3-compartment SUV cargo organizer with removable dividers, foldable lid, tie-down straps, and leak-proof cooler bag.",
+      "category": "Car",
+      "store": "Temu",
+      "url": "https://temu.to/k/plgg1w9prnh",
+      "badge": "",
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "car-cup-holder-tray",
+      "title": "Adjustable Car Cup-Holder Snack & Drink Tray",
+      "description": "Heavy-duty ABS center-console organizer with an expandable base, extra cup holder, phone slot, and swivel snack tray for SUVs, minivans, and trucks.",
+      "category": "Car",
+      "store": "Temu",
+      "url": "https://temu.to/k/pd6zzxts919",
+      "badge": "",
+      "featured": false,
+      "image": ""
+    }
+  ]
+}

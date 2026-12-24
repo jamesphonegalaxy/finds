@@ -1,9 +1,15 @@
-name: Weekly Affiliate Link Check
+name: Affiliate Link Check & JSON Validation
 
 on:
   schedule:
     - cron: '0 14 * * 1'
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'products.json'
+      - '.github/workflows/link-check.yml'
 
 permissions:
   issues: write
@@ -15,42 +21,106 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Audit affiliate links
+      - name: Validate products.json schema
+        run: |
+          python3 - << 'EOF'
+          import json, sys
+          from urllib.parse import urlparse
+
+          with open("products.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          products = data if isinstance(data, list) else data.get("products")
+          if not isinstance(products, list) or len(products) == 0:
+              print("ERROR: products.json must contain a non-empty 'products' array.", file=sys.stderr)
+              sys.exit(1)
+
+          required = ("title", "category", "store", "url")
+          errors = []
+          for i, item in enumerate(products, start=1):
+              if not isinstance(item, dict):
+                  errors.append(f"Product #{i}: entry must be an object.")
+                  continue
+              for key in required:
+                  val = item.get(key)
+                  if not isinstance(val, str) or not val.strip():
+                      errors.append(f"Product #{i} ({item.get('title', 'untitled')}): missing or empty '{key}'.")
+              url = item.get("url", "")
+              parsed = urlparse(url) if isinstance(url, str) else None
+              if not parsed or parsed.scheme not in ("http", "https") or not parsed.netloc:
+                  errors.append(f"Product #{i} ({item.get('title', 'untitled')}): invalid URL '{url}'.")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+
+          print(f"Validated {len(products)} product(s) in products.json.")
+          EOF
+
+      - name: Audit Amazon and Temu affiliate links
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - << 'EOF'
-          import re, urllib.request, urllib.error, subprocess
+          import json, subprocess, urllib.error, urllib.request
 
-          with open("README.md", "r", encoding="utf-8") as f:
-              content = f.read()
+          with open("products.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
 
-          links = re.findall(r'\[([^\]]+)\]\((https://temu\.to/[^\)]+)\)', content)
+          products = data if isinstance(data, list) else data.get("products", [])
+          # Amazon and Temu frequently return bot-protection codes to automated clients.
+          BOT_CHECK_CODES = {403, 429, 503}
           dead = []
 
-          for label, url in links:
+          for item in products:
+              title = item.get("title", "Untitled")
+              store = item.get("store", "Unknown")
+              url = item.get("url", "").strip()
+              if not url:
+                  dead.append(f"- **{title}** ({store}) -> Empty URL")
+                  continue
+
               req = urllib.request.Request(
                   url,
                   headers={
-                      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-                      "Accept-Language": "en-US,en;q=0.9"
-                  }
+                      "User-Agent": (
+                          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                          "AppleWebKit/537.36 (KHTML, like Gecko) "
+                          "Chrome/131.0.0.0 Safari/537.36"
+                      ),
+                      "Accept-Language": "en-US,en;q=0.9",
+                  },
               )
               try:
-                  with urllib.request.urlopen(req, timeout=15) as resp:
-                      if resp.status >= 400 and resp.status not in (403, 429):
-                          dead.append(f"- **{label}** ({url}) -> HTTP {resp.status}")
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      print(f"OK [{resp.status}] ({store}) {title} -> {url}")
               except urllib.error.HTTPError as e:
-                  if e.code not in (403, 429):
-                      dead.append(f"- **{label}** ({url}) -> HTTP {e.code}")
+                  if e.code in BOT_CHECK_CODES:
+                      print(f"SKIP [{e.code} bot-check] ({store}) {title} -> {url}")
+                  else:
+                      print(f"DEAD [{e.code}] ({store}) {title} -> {url}")
+                      dead.append(f"- **{title}** ({store}, {url}) -> HTTP {e.code}")
               except Exception as e:
-                  dead.append(f"- **{label}** ({url}) -> Connection failed ({e})")
+                  print(f"DEAD [error] ({store}) {title} -> {url} ({e})")
+                  dead.append(f"- **{title}** ({store}, {url}) -> Connection failed ({e})")
 
           if dead:
-              body = "The weekly link check detected broken link(s) in `README.md`:\n\n" + "\n".join(dead) + "\n\nUpdate the link(s) in `README.md` and close this issue once resolved."
-              subprocess.run([
-                  "gh", "issue", "create",
-                  "--title", "Affiliate Link Audit: Broken Link Detected",
-                  "--body", body
-              ], check=True)
+              body = (
+                  "The weekly link check detected broken affiliate link(s) in `products.json`:\n\n"
+                  + "\n".join(dead)
+                  + "\n\nUpdate the link(s) in `products.json` and close this issue once resolved."
+              )
+              subprocess.run(
+                  [
+                      "gh",
+                      "issue",
+                      "create",
+                      "--title",
+                      "Affiliate Link Audit: Broken Link Detected",
+                      "--body",
+                      body,
+                  ],
+                  check=True,
+              )
           EOF
